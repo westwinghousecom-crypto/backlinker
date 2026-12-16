@@ -8,7 +8,7 @@
 # No .env file is baked into the image: pass settings at run time (docker compose env_file / secrets manager).
 
 # ---------------------------------------------------------------------------------------------- builder
-FROM python:3.14-slim AS builder
+FROM python:3.15-slim AS builder
 
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 # Compiler only in this stage, in case a dependency has no prebuilt wheel for this Python version.
@@ -21,7 +21,7 @@ COPY requirements.txt .
 RUN pip install --prefix=/install -r requirements.txt
 
 # ---------------------------------------------------------------------------------------------- runtime
-FROM python:3.14-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 # PYTHONDONTWRITEBYTECODE lets the container run with a read-only root filesystem.
 # FORWARDED_ALLOW_IPS = which peers uvicorn believes when they send X-Forwarded-For / X-Forwarded-Proto. NEVER '*': any
